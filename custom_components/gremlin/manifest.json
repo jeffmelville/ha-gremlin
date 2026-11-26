@@ -1,0 +1,13 @@
+{
+  "domain": "gremlin",
+  "name": "Gremlin Tank Monitor",
+  "codeowners": ["@jmelville"],
+  "config_flow": true,
+  "documentation": "https://github.com/jmelville/ha-gremlin",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/jmelville/ha-gremlin/issues",
+  "loggers": ["gauger"],
+  "requirements": ["gauger==4.0.0"],
+  "version": "0.1.0"
+}

@@ -1,0 +1,73 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect your Gremlin account",
+        "description": "Sign in with the same account you use in the GREMLIN app. Your password is used once and is not stored; Home Assistant caches the resulting access token instead.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "username": "Your GREMLIN app username.",
+          "password": "Used only to obtain an access token. It is not stored."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect Gremlin",
+        "description": "The cached access token for {username} was rejected. Enter the password once to obtain a new token. The password is not stored.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "api_error": "The Gremlin service returned an error. Try again later.",
+      "cannot_connect": "Could not connect to the Gremlin service.",
+      "invalid_auth": "Invalid username or password."
+    },
+    "abort": {
+      "already_configured": "This Gremlin account is already configured.",
+      "reauth_failed": "The account being reauthenticated could not be found.",
+      "reauth_successful": "Gremlin reauthentication was successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Gremlin polling",
+        "description": "Gremlin tank readings normally update once a day. Choose how often Home Assistant checks for new readings. Every check retrieves one account report containing all tanks.",
+        "data": {
+          "scan_interval_hours": "Polling interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "fill_level": {
+        "name": "Fill level"
+      },
+      "remaining_oil": {
+        "name": "Remaining oil"
+      },
+      "last_reading": {
+        "name": "Last reading"
+      },
+      "last_delivery": {
+        "name": "Last delivery"
+      },
+      "next_delivery": {
+        "name": "Next delivery"
+      }
+    }
+  },
+  "selector": {
+    "scan_interval_hours": {
+      "options": {
+        "12": "Every 12 hours",
+        "24": "Every 24 hours"
+      }
+    }
+  }
+}
