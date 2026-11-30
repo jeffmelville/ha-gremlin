@@ -1058,7 +1058,7 @@ wheels = [
 [[package]]
 name = "gauger"
 version = "4.0.0"
-source = { editable = "../gremlin" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "keyring" },
@@ -1067,22 +1067,9 @@ dependencies = [
     { name = "tenacity" },
     { name = "typer" },
 ]
-
-[package.metadata]
-requires-dist = [
-    { name = "httpx", specifier = ">=0.27" },
-    { name = "keyring", specifier = ">=25" },
-    { name = "pydantic", specifier = ">=2.7" },
-    { name = "rich", specifier = ">=13.7" },
-    { name = "tenacity", specifier = ">=8.2" },
-    { name = "typer", specifier = ">=0.12" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "pytest", specifier = ">=8.2" },
-    { name = "pytest-asyncio", specifier = ">=0.24" },
-    { name = "respx", specifier = ">=0.21" },
+sdist = { url = "https://files.pythonhosted.org/packages/9d/88/a3ca0a809f407ca3ea5e83bcd5183c9c248ea04de5220f9fc4ddecbe6d32/gauger-4.0.0.tar.gz", hash = "sha256:39283d6ed6429b53508f8a16d9024f2205c3a63fe9d29dc76aa06d518659510c", size = 80564, upload-time = "2026-11-30T02:51:18.025Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/67/0e/08629632200d9612ce1a1cf5d69a65c775470c55b77d2980a185afec59b2/gauger-4.0.0-py3-none-any.whl", hash = "sha256:669749ee0ebf9de1ac688ba65f783371e197925a692d9b1b655004488289d03b", size = 27162, upload-time = "2026-11-30T02:51:17.1Z" },
 ]
 
 [[package]]
@@ -1179,7 +1166,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "gauger", editable = "../gremlin" }]
+requires-dist = [{ name = "gauger", specifier = "==4.0.0" }]
 
 [package.metadata.requires-dev]
 dev = [

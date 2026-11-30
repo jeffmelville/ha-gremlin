@@ -101,13 +101,7 @@ appear in logs.
 
 ## Development
 
-The integration currently expects the `gauger` checkout next to this repository:
-
-```text
-dev/
-├── gremlin/       # gauger 4.0.0
-└── ha-gremlin/    # this repository
-```
+The published `gauger==4.0.0` package is installed from PyPI.
 
 ```bash
 uv sync
@@ -116,17 +110,9 @@ uv run ruff check .
 uv run ruff format --check .
 ```
 
-For manual testing in a Home Assistant development instance, install the local
-library without replacing it, then run HA with pip package installation
-skipped:
-
-```bash
-uv pip install -e ../gremlin
-hass --skip-pip-packages gauger
-```
-
-Until `gauger==4.0.0` is published, Home Assistant cannot install the
-integration's declared requirement automatically.
+For manual testing, copy or mount `custom_components/gremlin` into a Home
+Assistant development configuration and restart Home Assistant. Its manifest
+will install the pinned `gauger` release automatically.
 
 ## License
 

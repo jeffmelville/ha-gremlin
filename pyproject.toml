@@ -13,9 +13,6 @@ dev = [
     "ruff==0.17.6",
 ]
 
-[tool.uv.sources]
-gauger = { path = "../gremlin", editable = true }
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
