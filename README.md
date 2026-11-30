@@ -32,25 +32,83 @@ through the [`gauger`](https://pypi.org/project/gauger/) Python library.
 
 ### HACS
 
-1. Add this repository as a custom HACS integration repository.
-2. Install **Gremlin**.
-3. Restart Home Assistant.
-4. Go to **Settings → Devices & services → Add integration → Gremlin**.
+HACS only supports public repositories hosted on GitHub. The canonical source
+is currently hosted on Gitea, so use the manual installation below unless a
+public GitHub mirror has been configured.
+
+1. Open **HACS → Integrations**.
+2. Open the three-dot menu and choose **Custom repositories**.
+3. Paste the public GitHub repository URL and select **Integration** as the
+   category.
+4. Add the repository, then search HACS for **Gremlin Tank Monitor** and
+   download it.
+5. Restart Home Assistant.
 
 ### Manual
 
-Copy `custom_components/gremlin` into your Home Assistant
-`config/custom_components/` directory and restart Home Assistant.
+1. Locate your Home Assistant configuration directory. It is normally
+   `/config` on Home Assistant OS or the directory containing
+   `configuration.yaml` for a container installation.
+2. Create `custom_components` if it does not already exist.
+3. Copy the `custom_components/gremlin` directory from this repository into:
+   `/config/custom_components/gremlin`
+4. Confirm that the manifest exists at:
+   `/config/custom_components/gremlin/manifest.json`
+5. Restart Home Assistant from **Settings → System → Restart**.
 
-## Configuration
+For an SSH installation, the copy can be performed with:
 
-Enter the same username and password you use in the GREMLIN mobile app. The
-integration signs in, keeps the returned access token in the config entry, and
-discards the password. The password is never written to the config entry or
+```bash
+cd /config
+git clone https://git.hopons.stream/jmelville/ha-gremlin.git /tmp/ha-gremlin
+mkdir -p custom_components
+cp -R /tmp/ha-gremlin/custom_components/gremlin custom_components/
+rm -rf /tmp/ha-gremlin
+```
+
+Then restart Home Assistant.
+
+## Adding the integration to Home Assistant
+
+After installing the files and restarting:
+
+1. Open **Settings → Devices & services**.
+2. Select **Add integration**.
+3. Search for **Gremlin Tank Monitor**.
+4. Enter the same username and password you use in the GREMLIN mobile app.
+5. Select **Submit**.
+
+Home Assistant signs in, keeps the returned access token in the config entry,
+and discards the password. The password is never written to the config entry or
 its options.
 
-If the token expires or is rejected, Home Assistant asks for the password again
-and replaces the token. Tank devices and entity history are preserved.
+Each tank in the account appears as a device with its sensors. If a tank is in
+a room or building, assign the device to an area from its device page.
+
+### Changing the polling interval
+
+1. Open **Settings → Devices & services**.
+2. Select **Gremlin Tank Monitor**.
+3. Select **Configure**.
+4. Choose **Every 24 hours** or **Every 12 hours**, then submit.
+
+### Reauthentication
+
+If the cached token expires or is rejected, Home Assistant prompts for
+reauthentication. Open **Settings → Devices & services**, select
+**Gremlin Tank Monitor**, then select **Reauthenticate** and enter the password
+once. Home Assistant replaces the cached token; tank devices, entities, and
+history are preserved.
+
+### If the integration is not listed
+
+- Confirm the files are under
+  `/config/custom_components/gremlin/`, not
+  `/config/custom_components/ha-gremlin/gremlin/`.
+- Confirm `manifest.json` exists in that directory.
+- Restart Home Assistant again after correcting the path.
+- Check **Settings → System → Logs** for `custom_components.gremlin` errors.
+- Confirm the Home Assistant version meets the requirements above.
 
 ## Polling behavior
 
@@ -117,3 +175,9 @@ will install the pinned `gauger` release automatically.
 ## License
 
 MIT
+
+## AI usage
+
+This repository was developed with AI coding assistance. AI-generated changes
+are reviewed and validated with the automated test suite, linting, and Home
+Assistant hassfest before release.
