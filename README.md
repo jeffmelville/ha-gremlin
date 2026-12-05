@@ -159,18 +159,32 @@ appear in logs.
 
 ## Development
 
-The published `gauger==4.0.0` package is installed from PyPI.
+The repository root is a Python project; the Home Assistant integration lives
+under `custom_components/gremlin`, and tests live under `tests`:
+
+```text
+ha-gremlin/
+├── custom_components/gremlin/
+├── tests/
+├── pyproject.toml
+└── uv.lock
+```
+
+Install the project and its development dependencies with `uv` (including the
+published `gauger==4.0.0` package), then run the test and lint checks:
 
 ```bash
 uv sync
 uv run pytest
-uv run ruff check .
-uv run ruff format --check .
+uvx ruff@0.17.6 check custom_components tests
+uvx ruff@0.17.6 format --check custom_components tests
 ```
 
-For manual testing, copy or mount `custom_components/gremlin` into a Home
-Assistant development configuration and restart Home Assistant. Its manifest
-will install the pinned `gauger` release automatically.
+For manual testing, copy or mount this repository's
+`custom_components/gremlin` directory at
+`<HA config>/custom_components/gremlin`, then restart Home Assistant. The
+integration manifest declares the pinned `gauger` release for Home Assistant
+to install.
 
 ## License
 
