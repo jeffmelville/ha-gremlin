@@ -8,6 +8,6 @@
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/jmelville/ha-gremlin/issues",
   "loggers": ["gauger"],
-  "requirements": ["gauger==4.0.0"],
+  "requirements": ["gauger==4.0.1"],
   "version": "0.1.0"
 }
