@@ -1057,7 +1057,7 @@ wheels = [
 
 [[package]]
 name = "gauger"
-version = "4.0.0"
+version = "4.0.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
@@ -1067,9 +1067,9 @@ dependencies = [
     { name = "tenacity" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9d/88/a3ca0a809f407ca3ea5e83bcd5183c9c248ea04de5220f9fc4ddecbe6d32/gauger-4.0.0.tar.gz", hash = "sha256:39283d6ed6429b53508f8a16d9024f2205c3a63fe9d29dc76aa06d518659510c", size = 80564, upload-time = "2026-11-30T02:51:18.025Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ca/3b/56144aaebccfd8564e9020fecd56a12dee80be3120908cc76e0bc95aa05a/gauger-4.0.1.tar.gz", hash = "sha256:61486517ceb63bb1c2d26f43ffec88c0e4400e6ea21e036f840f7d3733eb12fc", size = 80593, upload-time = "2026-12-05T20:00:58.366Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/67/0e/08629632200d9612ce1a1cf5d69a65c775470c55b77d2980a185afec59b2/gauger-4.0.0-py3-none-any.whl", hash = "sha256:669749ee0ebf9de1ac688ba65f783371e197925a692d9b1b655004488289d03b", size = 27162, upload-time = "2026-11-30T02:51:17.1Z" },
+    { url = "https://files.pythonhosted.org/packages/62/1b/d5d2990e2c1bf1998ff4ef09083633e33b10bd964ce8e4774d05bfb33922/gauger-4.0.1-py3-none-any.whl", hash = "sha256:d4908a9a7ee2acc2305a1944f4b85aeb7db697acfb2443645a467a8a40c1ff69", size = 27184, upload-time = "2026-12-05T20:00:57.376Z" },
 ]
 
 [[package]]
@@ -1166,7 +1166,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "gauger", specifier = "==4.0.0" }]
+requires-dist = [{ name = "gauger", specifier = "==4.0.1" }]
 
 [package.metadata.requires-dev]
 dev = [
